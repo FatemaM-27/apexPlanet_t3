@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Joke API Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color:  #ffebbb;
+    }
+    #jokeBox {
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px solid #ffcab0;
+      border-radius: 10px;
+      width: 50%;
+      background: #e0ffcd;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    h1 {
+        color: #6b7a61;
+    }
+  </style>
+</head>
+<body>
+  <h1>😂 Random Joke Generator</h1>
+  <button id="getJoke">Get a Joke</button>
+  <div id="jokeBox">
+    <p id="joke">Click the button to see a joke!</p>
+  </div>
+
+  <script>
+    const jokeBtn = document.getElementById("getJoke");
+    const jokeContainer = document.getElementById("joke");
+
+    jokeBtn.addEventListener("click", () => {
+      jokeContainer.textContent = "Loading joke..."; // show loading text
+
+      fetch("https://official-joke-api.appspot.com/random_joke")
+        .then(response => response.json())
+        .then(data => {
+          jokeContainer.innerHTML = `<strong>${data.setup}</strong><br>${data.punchline}`;
+        })
+        .catch(error => {
+          jokeContainer.textContent = "Oops! Couldn't fetch a joke. Try again.";
+          console.error("Error fetching joke:", error);
+        });
+    });
+  </script>
+</body>
+</html>
